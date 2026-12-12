@@ -9,19 +9,95 @@
   "sort_field": "posting_date",
   "sort_order": "DESC",
   "fields": [
-    {"fieldname": "naming_series", "label": "Seri", "fieldtype": "Select", "options": "SG-.YYYY.-.#####", "default": "SG-.YYYY.-.#####", "reqd": 1},
-    {"fieldname": "project", "label": "Proje", "fieldtype": "Link", "options": "Project", "reqd": 1, "in_list_view": 1},
-    {"fieldname": "posting_date", "label": "Gider Tarihi", "fieldtype": "Date", "reqd": 1, "default": "Today", "in_list_view": 1},
-    {"fieldname": "expense_category", "label": "Gider Kategorisi", "fieldtype": "Select", "options": "Personel\nMalzeme\nNakliye\nKonaklama\nYemek\nMakine / Ekipman\nDiğer", "reqd": 1, "in_list_view": 1},
-    {"fieldname": "amount", "label": "Tutar", "fieldtype": "Currency", "reqd": 1, "in_list_view": 1},
-    {"fieldname": "company", "label": "Şirket", "fieldtype": "Link", "options": "Company"},
-    {"fieldname": "paid_from", "label": "Ödeme Yapılan Kasa / Banka", "fieldtype": "Link", "options": "Account"},
-    {"fieldname": "receipt", "label": "Belge / Fiş", "fieldtype": "Attach"},
-    {"fieldname": "remarks", "label": "Açıklama", "fieldtype": "Small Text"}
+    {
+      "fieldname": "naming_series",
+      "label": "Seri",
+      "fieldtype": "Select",
+      "options": "SG-.YYYY.-.#####",
+      "default": "SG-.YYYY.-.#####",
+      "reqd": 1
+    },
+    {
+      "fieldname": "project",
+      "label": "Proje",
+      "fieldtype": "Link",
+      "options": "Project",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "site",
+      "label": "Şantiye",
+      "fieldtype": "Link",
+      "options": "Santiye",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "posting_date",
+      "label": "Gider Tarihi",
+      "fieldtype": "Date",
+      "reqd": 1,
+      "default": "Today",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "expense_category",
+      "label": "Gider Kategorisi",
+      "fieldtype": "Select",
+      "options": "Personel\nMalzeme\nNakliye\nKonaklama\nYemek\nMakine / Ekipman\nDiğer",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "amount",
+      "label": "Tutar",
+      "fieldtype": "Currency",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Şirket",
+      "fieldtype": "Link",
+      "options": "Company"
+    },
+    {
+      "fieldname": "paid_from",
+      "label": "Ödeme Yapılan Kasa / Banka",
+      "fieldtype": "Link",
+      "options": "Account"
+    },
+    {
+      "fieldname": "receipt",
+      "label": "Belge / Fiş",
+      "fieldtype": "Attach"
+    },
+    {
+      "fieldname": "remarks",
+      "label": "Açıklama",
+      "fieldtype": "Small Text"
+    }
   ],
   "permissions": [
-    {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "share": 1},
-    {"role": "Accounts User", "read": 1, "write": 1, "create": 1, "report": 1, "export": 1}
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "report": 1,
+      "export": 1,
+      "share": 1
+    },
+    {
+      "role": "Accounts User",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "export": 1
+    }
   ],
   "allow_rename": 1,
   "engine": "InnoDB",
