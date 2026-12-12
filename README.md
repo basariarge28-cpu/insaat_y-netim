@@ -9,24 +9,12 @@ ERPNext / Frappe üzerinde şirket içi kullanım için geliştirilen özel inş
 - Hedef: 5–20 kullanıcı; masaüstü ve mobil tarayıcı erişimi.
 - Standart ERPNext kayıtları: Project, Customer, Supplier, Accounts, Buying, Stock ve Employee.
 
-## Modüller
+## İlk geliştirilen modüller
 
-1. Cari hesaplar
-2. Şantiye giderleri
-3. Proje takibi
-4. Kasa / Banka
-5. Satın alma
-6. Raporlama
-7. Stok / Depo
-8. Gelir / Gider
-9. Hakediş takibi
-10. Personel
-
-## İlk geliştirilen ekranlar
-
-- **Şantiye:** Şantiye adı/kodu, bağlı ERPNext projesi, şirket, sorumlu personel, durum, tarihler, adres, irtibat ve planlanan bütçe.
-- **Şantiye Gideri:** Proje, şantiye, tarih, gider kategorisi, tutar, ödeme hesabı ve fiş/belge.
-- **Hak Edis:** Proje, şantiye, sözleşme referansı, dönem, brüt tutar, kesintiler, net tutar ve ödeme durumu.
+- **Şantiye:** Şantiye adı/kodu, bağlı ERPNext projesi, şirket, sorumlu, durum, tarihler, adres ve planlanan bütçe.
+- **Şantiye Gideri:** Proje ve şantiye bağlantısı, tarih, gider kategorisi, tutar, ödeme hesabı ve belge eki.
+- **Hak Edis:** Proje ve şantiye bağlantısı, sözleşme referansı, dönem, brüt tutar, kesintiler, net tutar ve ödeme durumu.
+- **Proje Şantiye Bütçe Raporu:** Proje/şantiye ve tarih filtreleriyle planlanan bütçe, toplam gider, kalan bütçe ve hakediş toplamları.
 - Proje ana kaydı ayrıca oluşturulmaz; ERPNext'in standart **Project** DocType'ı kullanılır.
 
 ## Kurulum
@@ -39,7 +27,7 @@ bench --site <SITE_NAME> install-app insaat_yonetim
 bench --site <SITE_NAME> migrate
 ```
 
-Uygulama kurulduktan sonra Desk aramasında **Şantiye**, **Şantiye Gideri** ve **Hak Edis** kayıt türleri aranabilir.
+Kurulum ve migration sonrasında Desk aramasında **Şantiye**, **Şantiye Gideri**, **Hak Edis** ve **Proje Şantiye Bütçe Raporu** aranabilir.
 
 ## Geliştirme ilkeleri
 
@@ -55,12 +43,13 @@ Uygulama kurulduktan sonra Desk aramasında **Şantiye**, **Şantiye Gideri** ve
 - [x] Şantiye kartı
 - [x] Şantiye gideri kartı ve şantiye/proje bağlantısı
 - [x] Hakediş kartı ve net tutar hesabı
+- [x] Proje/şantiye bütçe ve gider raporu
 - [ ] Otomatik testler ve kurulum doğrulaması
 - [ ] Hakediş onay ve tahsilat/ödeme akışı
 - [ ] Muhasebe fişleriyle güvenli entegrasyon
-- [ ] Proje bazlı bütçe ve gerçekleşen raporları
+- [ ] Proje bazlı detaylı gelir-gider raporları
 - [ ] Rol ve yetki matrisi
 
 ## Önemli
 
-Bu depo geliştirme başlangıcıdır; henüz kurulup test edilmiş veya üretim ortamına hazır bir ERP değildir. Muhasebe, vergi ve bordro süreçleri canlı kullanımdan önce uzmanlarca doğrulanmalıdır.
+Bu depo geliştirme başlangıcıdır; henüz kurulup test edilmiş veya üretim ortamına hazır bir ERP değildir. Bütçe raporundaki kalan bütçe, şantiye kartındaki planlanan bütçeden kayıtlı şantiye giderlerinin çıkarılmasıyla hesaplanır. Tarih filtresi kullanıldığında gider ve hakediş toplamları seçilen döneme göre hesaplanır. Muhasebe, vergi ve bordro süreçleri canlı kullanımdan önce uzmanlarca doğrulanmalıdır.
