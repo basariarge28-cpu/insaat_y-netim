@@ -1,0 +1,102 @@
+{
+  "doctype": "Report",
+  "name": "Proje Şantiye Bütçe Raporu",
+  "module": "Insaat Yonetim",
+  "report_type": "Query Report",
+  "ref_doctype": "Santiye",
+  "is_standard": "Yes",
+  "roles": [
+    {
+      "role": "System Manager"
+    },
+    {
+      "role": "Accounts User"
+    },
+    {
+      "role": "Projects User"
+    }
+  ],
+  "columns": [
+    {
+      "fieldname": "site",
+      "label": "Şantiye",
+      "fieldtype": "Link",
+      "options": "Santiye",
+      "width": 170
+    },
+    {
+      "fieldname": "site_name",
+      "label": "Şantiye Adı",
+      "fieldtype": "Data",
+      "width": 180
+    },
+    {
+      "fieldname": "project",
+      "label": "Proje",
+      "fieldtype": "Link",
+      "options": "Project",
+      "width": 150
+    },
+    {
+      "fieldname": "status",
+      "label": "Durum",
+      "fieldtype": "Data",
+      "width": 110
+    },
+    {
+      "fieldname": "planned_budget",
+      "label": "Planlanan Bütçe",
+      "fieldtype": "Currency",
+      "width": 140
+    },
+    {
+      "fieldname": "total_expense",
+      "label": "Toplam Gider",
+      "fieldtype": "Currency",
+      "width": 140
+    },
+    {
+      "fieldname": "remaining_budget",
+      "label": "Kalan Bütçe",
+      "fieldtype": "Currency",
+      "width": 140
+    },
+    {
+      "fieldname": "gross_progress",
+      "label": "Brüt Hakediş",
+      "fieldtype": "Currency",
+      "width": 140
+    },
+    {
+      "fieldname": "net_progress",
+      "label": "Net Hakediş",
+      "fieldtype": "Currency",
+      "width": 140
+    }
+  ],
+  "filters": [
+    {
+      "fieldname": "project",
+      "label": "Proje",
+      "fieldtype": "Link",
+      "options": "Project"
+    },
+    {
+      "fieldname": "site",
+      "label": "Şantiye",
+      "fieldtype": "Link",
+      "options": "Santiye"
+    },
+    {
+      "fieldname": "from_date",
+      "label": "Başlangıç Tarihi",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "to_date",
+      "label": "Bitiş Tarihi",
+      "fieldtype": "Date"
+    }
+  ],
+  "query": "SELECT s.name AS site, s.site_name, s.project, s.status, s.planned_budget,\nCOALESCE(g.total_expense, 0) AS total_expense,\n(COALESCE(s.planned_budget, 0) - COALESCE(g.total_expense, 0)) AS remaining_budget,\nCOALESCE(h.gross_progress, 0) AS gross_progress, COALESCE(h.net_progress, 0) AS net_progress\nFROM `tabSantiye` s\nLEFT JOIN (\n SELECT site, SUM(amount) AS total_expense FROM `tabSantiye Gideri`\n WHERE docstatus < 2 AND (%(from_date)s IS NULL OR posting_date >= %(from_date)s)\n AND (%(to_date)s IS NULL OR posting_date <= %(to_date)s) GROUP BY site\n) g ON g.site = s.name\nLEFT JOIN (\n SELECT site, SUM(gross_amount) AS gross_progress, SUM(net_amount) AS net_progress FROM `tabHak Edis`\n WHERE docstatus < 2 AND (%(from_date)s IS NULL OR period_end >= %(from_date)s)\n AND (%(to_date)s IS NULL OR period_start <= %(to_date)s) GROUP BY site\n) h ON h.site = s.name\nWHERE (%(project)s IS NULL OR s.project = %(project)s)\nAND (%(site)s IS NULL OR s.name = %(site)s)\nORDER BY s.project, s.site_name"
+}
