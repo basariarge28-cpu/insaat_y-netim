@@ -50,6 +50,12 @@
       "width": 140
     },
     {
+      "fieldname": "purchase_invoice_total",
+      "label": "Satın Alma Faturaları",
+      "fieldtype": "Currency",
+      "width": 160
+    },
+    {
       "fieldname": "total_expense",
       "label": "Toplam Gider",
       "fieldtype": "Currency",
@@ -98,5 +104,5 @@
       "fieldtype": "Date"
     }
   ],
-  "query": "SELECT s.name AS site, s.site_name, s.project, s.status, s.planned_budget,\nCOALESCE(g.total_expense, 0) AS total_expense,\n(COALESCE(s.planned_budget, 0) - COALESCE(g.total_expense, 0)) AS remaining_budget,\nCOALESCE(h.gross_progress, 0) AS gross_progress, COALESCE(h.net_progress, 0) AS net_progress\nFROM `tabSantiye` s\nLEFT JOIN (\n SELECT site, SUM(amount) AS total_expense FROM `tabSantiye Gideri`\n WHERE docstatus < 2 AND (%(from_date)s IS NULL OR posting_date >= %(from_date)s)\n AND (%(to_date)s IS NULL OR posting_date <= %(to_date)s) GROUP BY site\n) g ON g.site = s.name\nLEFT JOIN (\n SELECT site, SUM(gross_amount) AS gross_progress, SUM(net_amount) AS net_progress FROM `tabHak Edis`\n WHERE docstatus < 2 AND (%(from_date)s IS NULL OR period_end >= %(from_date)s)\n AND (%(to_date)s IS NULL OR period_start <= %(to_date)s) GROUP BY site\n) h ON h.site = s.name\nWHERE (%(project)s IS NULL OR s.project = %(project)s)\nAND (%(site)s IS NULL OR s.name = %(site)s)\nORDER BY s.project, s.site_name"
+  "query": "SELECT s.name AS site, s.site_name, s.project, s.status, s.planned_budget,\n(COALESCE(g.manual_expense, 0) + COALESCE(p.purchase_total, 0)) AS total_expense,\n(COALESCE(s.planned_budget, 0) - COALESCE(g.manual_expense, 0) - COALESCE(p.purchase_total, 0)) AS remaining_budget,\nCOALESCE(p.purchase_total, 0) AS purchase_invoice_total,\nCOALESCE(h.gross_progress, 0) AS gross_progress, COALESCE(h.net_progress, 0) AS net_progress\nFROM `tabSantiye` s\nLEFT JOIN (\n SELECT site, SUM(amount) AS manual_expense FROM `tabSantiye Gideri`\n WHERE docstatus < 2 AND (%(from_date)s IS NULL OR posting_date >= %(from_date)s)\n AND (%(to_date)s IS NULL OR posting_date <= %(to_date)s) GROUP BY site\n) g ON g.site = s.name\nLEFT JOIN (\n SELECT pii.custom_santiye AS site, SUM(pii.base_net_amount) AS purchase_total\n FROM `tabPurchase Invoice Item` pii\n INNER JOIN `tabPurchase Invoice` pi ON pi.name = pii.parent\n WHERE pi.docstatus = 1 AND IFNULL(pii.custom_santiye, '') != ''\n AND (%(from_date)s IS NULL OR pi.posting_date >= %(from_date)s)\n AND (%(to_date)s IS NULL OR pi.posting_date <= %(to_date)s)\n GROUP BY pii.custom_santiye\n) p ON p.site = s.name\nLEFT JOIN (\n SELECT site, SUM(gross_amount) AS gross_progress, SUM(net_amount) AS net_progress FROM `tabHak Edis`\n WHERE docstatus < 2 AND (%(from_date)s IS NULL OR period_end >= %(from_date)s)\n AND (%(to_date)s IS NULL OR period_start <= %(to_date)s) GROUP BY site\n) h ON h.site = s.name\nWHERE (%(project)s IS NULL OR s.project = %(project)s)\nAND (%(site)s IS NULL OR s.name = %(site)s)\nORDER BY s.project, s.site_name"
 }
