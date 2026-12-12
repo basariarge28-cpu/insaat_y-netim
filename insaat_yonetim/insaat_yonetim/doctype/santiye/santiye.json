@@ -1,0 +1,41 @@
+{
+  "doctype": "DocType",
+  "name": "Santiye",
+  "module": "Insaat Yonetim",
+  "custom": 0,
+  "autoname": "naming_series:",
+  "title_field": "site_name",
+  "search_fields": "site_name,project,site_code",
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "fields": [
+    {"fieldname": "naming_series", "label": "Seri", "fieldtype": "Select", "options": "ST-.YYYY.-.#####", "default": "ST-.YYYY.-.#####", "reqd": 1},
+    {"fieldname": "site_name", "label": "Şantiye Adı", "fieldtype": "Data", "reqd": 1, "in_list_view": 1},
+    {"fieldname": "site_code", "label": "Şantiye Kodu", "fieldtype": "Data", "unique": 1, "in_list_view": 1},
+    {"fieldname": "project", "label": "Bağlı Proje", "fieldtype": "Link", "options": "Project", "reqd": 1, "in_list_view": 1},
+    {"fieldname": "company", "label": "Şirket", "fieldtype": "Link", "options": "Company", "reqd": 1},
+    {"fieldname": "column_break_1", "fieldtype": "Column Break"},
+    {"fieldname": "status", "label": "Durum", "fieldtype": "Select", "options": "Planlama\nAktif\nBeklemede\nTamamlandı\nİptal", "default": "Planlama", "reqd": 1, "in_list_view": 1},
+    {"fieldname": "site_manager", "label": "Şantiye Sorumlusu", "fieldtype": "Link", "options": "Employee"},
+    {"fieldname": "section_dates", "label": "Tarihler", "fieldtype": "Section Break"},
+    {"fieldname": "start_date", "label": "Başlangıç Tarihi", "fieldtype": "Date"},
+    {"fieldname": "end_date", "label": "Planlanan Bitiş Tarihi", "fieldtype": "Date"},
+    {"fieldname": "section_location", "label": "Konum ve İletişim", "fieldtype": "Section Break"},
+    {"fieldname": "address", "label": "Şantiye Adresi", "fieldtype": "Small Text"},
+    {"fieldname": "city", "label": "İl", "fieldtype": "Data"},
+    {"fieldname": "district", "label": "İlçe", "fieldtype": "Data"},
+    {"fieldname": "contact_person", "label": "Saha İrtibat Kişisi", "fieldtype": "Data"},
+    {"fieldname": "contact_phone", "label": "İrtibat Telefonu", "fieldtype": "Data"},
+    {"fieldname": "section_finance", "label": "Bütçe ve Açıklama", "fieldtype": "Section Break"},
+    {"fieldname": "planned_budget", "label": "Planlanan Şantiye Bütçesi", "fieldtype": "Currency"},
+    {"fieldname": "budget_currency", "label": "Para Birimi", "fieldtype": "Link", "options": "Currency", "default": "TRY"},
+    {"fieldname": "remarks", "label": "Açıklama", "fieldtype": "Text"}
+  ],
+  "permissions": [
+    {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "share": 1},
+    {"role": "Accounts User", "read": 1, "write": 1, "create": 1, "report": 1, "export": 1}
+  ],
+  "allow_rename": 1,
+  "engine": "InnoDB",
+  "index_web_pages_for_search": 1
+}
