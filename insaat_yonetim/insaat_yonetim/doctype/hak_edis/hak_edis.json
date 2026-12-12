@@ -9,22 +9,111 @@
   "sort_field": "creation",
   "sort_order": "DESC",
   "fields": [
-    {"fieldname": "naming_series", "label": "Seri", "fieldtype": "Select", "options": "HE-.YYYY.-.#####", "default": "HE-.YYYY.-.#####", "reqd": 1},
-    {"fieldname": "project", "label": "Proje", "fieldtype": "Link", "options": "Project", "reqd": 1, "in_list_view": 1},
-    {"fieldname": "contract_reference", "label": "Sözleşme / İş No", "fieldtype": "Data"},
-    {"fieldname": "period_start", "label": "Dönem Başlangıcı", "fieldtype": "Date", "reqd": 1},
-    {"fieldname": "period_end", "label": "Dönem Bitişi", "fieldtype": "Date", "reqd": 1},
-    {"fieldname": "gross_amount", "label": "Brüt Hakediş", "fieldtype": "Currency", "reqd": 1},
-    {"fieldname": "deductions", "label": "Kesintiler", "fieldtype": "Currency", "default": "0"},
-    {"fieldname": "net_amount", "label": "Net Hakediş", "fieldtype": "Currency", "read_only": 1, "in_list_view": 1},
-    {"fieldname": "status", "label": "Ödeme Durumu", "fieldtype": "Select", "options": "Taslak\nOnay Bekliyor\nOnaylandı\nKısmen Ödendi\nÖdendi\nİptal", "default": "Taslak", "reqd": 1, "in_list_view": 1},
-    {"fieldname": "company", "label": "Şirket", "fieldtype": "Link", "options": "Company"},
-    {"fieldname": "remarks", "label": "Açıklama", "fieldtype": "Small Text"},
-    {"fieldname": "supporting_document", "label": "Ek Belge", "fieldtype": "Attach"}
+    {
+      "fieldname": "naming_series",
+      "label": "Seri",
+      "fieldtype": "Select",
+      "options": "HE-.YYYY.-.#####",
+      "default": "HE-.YYYY.-.#####",
+      "reqd": 1
+    },
+    {
+      "fieldname": "project",
+      "label": "Proje",
+      "fieldtype": "Link",
+      "options": "Project",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "site",
+      "label": "Şantiye",
+      "fieldtype": "Link",
+      "options": "Santiye",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "contract_reference",
+      "label": "Sözleşme / İş No",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "period_start",
+      "label": "Dönem Başlangıcı",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "period_end",
+      "label": "Dönem Bitişi",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "gross_amount",
+      "label": "Brüt Hakediş",
+      "fieldtype": "Currency",
+      "reqd": 1
+    },
+    {
+      "fieldname": "deductions",
+      "label": "Kesintiler",
+      "fieldtype": "Currency",
+      "default": "0"
+    },
+    {
+      "fieldname": "net_amount",
+      "label": "Net Hakediş",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Ödeme Durumu",
+      "fieldtype": "Select",
+      "options": "Taslak\nOnay Bekliyor\nOnaylandı\nKısmen Ödendi\nÖdendi\nİptal",
+      "default": "Taslak",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "company",
+      "label": "Şirket",
+      "fieldtype": "Link",
+      "options": "Company"
+    },
+    {
+      "fieldname": "remarks",
+      "label": "Açıklama",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "supporting_document",
+      "label": "Ek Belge",
+      "fieldtype": "Attach"
+    }
   ],
   "permissions": [
-    {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1, "share": 1},
-    {"role": "Accounts User", "read": 1, "write": 1, "create": 1, "report": 1, "export": 1}
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "report": 1,
+      "export": 1,
+      "share": 1
+    },
+    {
+      "role": "Accounts User",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "export": 1
+    }
   ],
   "allow_rename": 1,
   "engine": "InnoDB",
