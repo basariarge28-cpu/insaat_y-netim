@@ -29,6 +29,15 @@ bench --site <SITE_NAME> migrate
 
 Kurulum ve migration sonrasında Desk aramasında **Şantiye**, **Şantiye Gideri**, **Hak Edis** ve **Proje Şantiye Bütçe Raporu** aranabilir.
 
+## Satın alma ve muhasebe bağlantısı
+
+- Satın Alma Siparişi Kalemi, Mal Kabul Kalemi ve Alış Faturası Kalemi üzerinde **Şantiye** bağlantı alanı migration sırasında otomatik oluşturulur.
+- Satın alma süreci ERPNext'in standart **Purchase Order**, **Purchase Receipt** ve **Purchase Invoice** belgeleriyle yürütülür.
+- Bütçe raporu, yalnızca gönderilmiş (submitted) Alış Faturası kalemlerinin şantiye bazlı vergi hariç şirket para birimi tutarını satın alma giderlerine dahil eder. Sipariş ve mal kabul ayrıca gider sayılmaz; böylece aynı alım iki kez toplanmaz.
+- Tedarikçi cari hesabı, faturanın borç bakiyesi ve ödeme işlemleri ERPNext'in standart **Supplier**, **Purchase Invoice** ve **Payment Entry** kayıtlarında tutulur. Ödeme için özel bir ikinci kasa/cari defteri oluşturulmaz.
+- Bir alış faturasında her kalem için doğru şantiye seçilmelidir. Şantiye seçilmezse o kalem şantiye bütçe raporuna dahil edilmez.
+- Aynı faturayı ayrıca manuel **Şantiye Gideri** olarak kaydetmeyin; aksi halde bütçe raporunda mükerrer sayım oluşur.
+
 ## Geliştirme ilkeleri
 
 - ERPNext çekirdek dosyaları değiştirilmez.
