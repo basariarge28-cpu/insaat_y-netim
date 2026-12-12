@@ -1,0 +1,17 @@
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "insaat_yonetim"
+authors = [{ name = "Company Development Team" }]
+description = "ERPNext-based construction management extensions"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = []
+
+[tool.flit.module]
+name = "insaat_yonetim"
+
+[tool.bench]
